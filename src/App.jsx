@@ -6,6 +6,30 @@ import ComposePage from './pages/ComposePage';
 import AdminPage from './pages/AdminPage';
 import useAudioPlayer from './hooks/useAudioPlayer';
 
+const STORAGE_KEYS = {
+  messages: 'catatan_veven_messages_v1',
+  requireApproval: 'catatan_veven_require_approval_v1',
+};
+
+function loadStoredMessages() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.messages);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function loadStoredRequireApproval() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEYS.requireApproval) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function generateId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -23,9 +47,37 @@ function getInitialView() {
 
 export default function App() {
   const [activeView, setActiveView] = useState(getInitialView);
-  const [messages, setMessages] = useState([]);
-  const [requireApproval, setRequireApproval] = useState(false);
+  const [messages, setMessages] = useState(loadStoredMessages);
+  const [requireApproval, setRequireApproval] = useState(loadStoredRequireApproval);
   const audioPlayer = useAudioPlayer();
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(messages));
+    } catch {
+      /* Abaikan jika localStorage penuh atau diblokir peramban. */
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.requireApproval, String(requireApproval));
+    } catch {
+      /* Abaikan jika localStorage penuh atau diblokir peramban. */
+    }
+  }, [requireApproval]);
+
+  useEffect(() => {
+    function handleStorageChange(event) {
+      if (event.key === STORAGE_KEYS.messages) {
+        setMessages(loadStoredMessages());
+      } else if (event.key === STORAGE_KEYS.requireApproval) {
+        setRequireApproval(loadStoredRequireApproval());
+      }
+    }
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   useEffect(() => {
     function handleHashChange() {

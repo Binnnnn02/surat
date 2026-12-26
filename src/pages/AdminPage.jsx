@@ -237,7 +237,7 @@ export default function AdminPage({
           </h1>
           <p className="mt-1.5 font-sans text-sm text-[#7F4E66]">
             Kelola ucapan, atur status tampil, dan tinjau lagu yang disematkan. Data saat ini
-            berjalan di memori halaman dan siap disambungkan ke database SQL.
+            tersimpan di penyimpanan browser (localStorage) dan siap disambungkan ke database SQL.
           </p>
         </div>
 

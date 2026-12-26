@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #FFF1F6;
+  --card: #FFFFFF;
+  --line: #F3CBD9;
+  --line-hover: #E59BB8;
+  --ink: #3B1628;
+  --muted: #7F4E66;
+  --terracotta: #DB2777;
+  --accent-start: #F472B6;
+  --accent-mid: #EC4899;
+  --accent-end: #BE185D;
+  --sage: #2F6F5E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #FFF5F8 0%, #FCE7F3 48%, #FBCFE8 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(236, 72, 153, 0.22);
+    color: var(--ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  article:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+}
+
+.bg-pink-gradient {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(236, 72, 153, 0.2) 0%, transparent 48%),
+    linear-gradient(135deg, #FFF5F8 0%, #FCE7F3 46%, #FBCFE8 100%);
+}
+
+.btn-pink-gradient {
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 55%, #BE185D 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-pink-gradient:hover {
+  opacity: 0.94;
+  box-shadow: 0 10px 22px -10px rgba(219, 39, 119, 0.55);
+}
+
+.text-pink-gradient {
+  background: linear-gradient(120deg, #EC4899 0%, #DB2777 50%, #9D174D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-serif {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.paper-texture {
+  background-image: radial-gradient(#831843 0.45px, transparent 0.45px);
+  background-size: 26px 26px;
+  background-position: 0 0;
+  opacity: 0.03;
+}
+
+.card-editorial {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-editorial:hover {
+  border-color: var(--line-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -18px rgba(190, 24, 93, 0.32);
+}
+
+/* Range input editorial untuk seek lagu */
+.audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.audio-range:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.audio-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3.5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #EC4899, #BE185D);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(190, 24, 93, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.audio-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.audio-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.audio-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #EC4899, #BE185D);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(190, 24, 93, 0.35);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+@keyframes slideUpBar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-bar {
+  animation: slideUpBar 0.28s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-slide-up-bar,
+  .animate-spin {
+    animation: none !important;
+  }
+  .card-editorial {
+    transition: none;
+  }
+  .card-editorial:hover {
+    transform: none;
+  }
+}

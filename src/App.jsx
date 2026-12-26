@@ -116,9 +116,17 @@ export default function App() {
 
   async function addMessage(fields) {
     setDataError('');
+    let latestRequireApproval = requireApproval;
+    try {
+      latestRequireApproval = await fetchRequireApproval();
+      setRequireApproval(latestRequireApproval);
+    } catch {
+      // Fail-safe: jika gagal cek pengaturan terbaru dari Supabase, tahan di antrean moderasi.
+      latestRequireApproval = true;
+    }
     const letter = await insertMessage({
       ...fields,
-      status: requireApproval ? 'pending' : 'approved',
+      status: latestRequireApproval ? 'pending' : 'approved',
     });
     setMessages((current) => [letter, ...current.filter((item) => item.id !== letter.id)]);
     return letter;

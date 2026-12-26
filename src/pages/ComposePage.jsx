@@ -36,6 +36,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
   const [manualAudioUrl, setManualAudioUrl] = useState('');
 
   const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [justSubmitted, setJustSubmitted] = useState(null);
 
   // Pencarian lagu iTunes dengan debounce
@@ -123,8 +124,9 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
     setManualAudioUrl('');
   }
 
-  function handleComposeSubmit(event) {
+  async function handleComposeSubmit(event) {
     event.preventDefault();
+    if (isSubmitting) return;
     const message = messageText.trim();
     if (message.length < 8) {
       setFormError('Pesan minimal 8 karakter.');
@@ -159,24 +161,33 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
       audioPlayer.stop();
     }
 
-    const letter = onSubmit({
-      senderName: isAnonymous ? '' : senderName.trim(),
-      isAnonymous,
-      message,
-      song: finalSong,
-    });
-
-    setJustSubmitted(letter);
-    setSenderName('');
-    setIsAnonymous(false);
-    setMessageText('');
-    setSelectedSong(null);
-    setSearchQuery('');
-    setSearchResults([]);
-    setManualTitle('');
-    setManualArtist('');
-    setManualAudioUrl('');
+    setIsSubmitting(true);
     setFormError('');
+    try {
+      const letter = await onSubmit({
+        senderName: isAnonymous ? '' : senderName.trim(),
+        isAnonymous,
+        message,
+        song: finalSong,
+      });
+
+      setJustSubmitted(letter);
+      setSenderName('');
+      setIsAnonymous(false);
+      setMessageText('');
+      setSelectedSong(null);
+      setSearchQuery('');
+      setSearchResults([]);
+      setManualTitle('');
+      setManualArtist('');
+      setManualAudioUrl('');
+    } catch (err) {
+      setFormError(
+        err?.message || 'Gagal menyimpan pesan ke Supabase. Silakan coba lagi.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const selectedTrackId = selectedSong
@@ -608,10 +619,19 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
             <div className="flex items-center justify-end pt-1">
               <button
                 type="submit"
-                className="btn-pink-gradient inline-flex w-full items-center justify-center gap-2 border px-7 py-3 font-sans text-sm font-medium sm:w-auto"
+                disabled={isSubmitting}
+                className="btn-pink-gradient inline-flex w-full items-center justify-center gap-2 border px-7 py-3 font-sans text-sm font-medium disabled:opacity-60 sm:w-auto"
               >
-                <Feather className="h-4 w-4" />
-                {requireApproval ? 'Kirim ke Antrean' : 'Simpan & Tampilkan'}
+                {isSubmitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Feather className="h-4 w-4" />
+                )}
+                {isSubmitting
+                  ? 'Menyimpan...'
+                  : requireApproval
+                    ? 'Kirim ke Antrean'
+                    : 'Simpan & Tampilkan'}
               </button>
             </div>
           </form>

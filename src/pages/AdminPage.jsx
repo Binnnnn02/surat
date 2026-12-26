@@ -14,6 +14,7 @@ import {
   Inbox,
   Lock,
   KeyRound,
+  RefreshCw,
 } from 'lucide-react';
 import { formatIndonesianDate } from '../utils/format';
 
@@ -45,6 +46,8 @@ const STATUS_META = {
 
 export default function AdminPage({
   messages,
+  isLoading = false,
+  onRefresh,
   requireApproval,
   onToggleRequireApproval,
   onUpdateStatus,
@@ -59,6 +62,9 @@ export default function AdminPage({
   const [statusTab, setStatusTab] = useState('all');
   const [query, setQuery] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+  const [actionError, setActionError] = useState('');
+  const [isSavingApproval, setIsSavingApproval] = useState(false);
+  const [busyMessageId, setBusyMessageId] = useState(null);
 
   const stats = useMemo(() => {
     const result = { total: messages.length, approved: 0, pending: 0, hidden: 0, withSong: 0 };
@@ -128,12 +134,46 @@ export default function AdminPage({
     }
   }
 
-  function handleConfirmDelete(id) {
-    if (audioPlayer.activeTrackId === id) {
-      audioPlayer.stop();
+  async function handleConfirmDelete(id) {
+    setActionError('');
+    setBusyMessageId(id);
+    try {
+      if (audioPlayer.activeTrackId === id) {
+        audioPlayer.stop();
+      }
+      await onDeleteMessage(id);
+      setConfirmDeleteId(null);
+    } catch (err) {
+      setActionError(err?.message || 'Gagal menghapus ucapan di Supabase.');
+    } finally {
+      setBusyMessageId(null);
     }
-    onDeleteMessage(id);
-    setConfirmDeleteId(null);
+  }
+
+  async function handleStatusChange(id, nextStatus) {
+    setActionError('');
+    setBusyMessageId(id);
+    try {
+      await onUpdateStatus(id, nextStatus);
+    } catch (err) {
+      setActionError(err?.message || 'Gagal mengubah status ucapan di Supabase.');
+    } finally {
+      setBusyMessageId(null);
+    }
+  }
+
+  async function handleToggleApproval() {
+    setActionError('');
+    setIsSavingApproval(true);
+    try {
+      await onToggleRequireApproval(!requireApproval);
+    } catch (err) {
+      setActionError(
+        err?.message || 'Gagal menyimpan pengaturan moderasi di Supabase.'
+      );
+    } finally {
+      setIsSavingApproval(false);
+    }
   }
 
   // Layar kunci PIN sebelum masuk ke Dashboard Admin
@@ -236,12 +276,24 @@ export default function AdminPage({
             Dashboard Admin.
           </h1>
           <p className="mt-1.5 font-sans text-sm text-[#7F4E66]">
-            Kelola ucapan, atur status tampil, dan tinjau lagu yang disematkan. Data saat ini
-            tersimpan di penyimpanan browser (localStorage) dan siap disambungkan ke database SQL.
+            Kelola ucapan, atur status tampil, dan tinjau lagu yang disematkan. Semua data
+            dan pengaturan tersimpan langsung di Supabase.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {onRefresh && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={isLoading}
+              className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleExportJson}
@@ -261,6 +313,15 @@ export default function AdminPage({
           </button>
         </div>
       </div>
+
+      {actionError && (
+        <div
+          role="alert"
+          className="border border-[#DB2777]/40 bg-[#DB2777]/10 px-4 py-3 font-sans text-xs text-[#BE185D]"
+        >
+          {actionError}
+        </div>
+      )}
 
       {/* Ringkasan Statistik */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -299,19 +360,24 @@ export default function AdminPage({
           type="button"
           role="switch"
           aria-checked={requireApproval}
-          onClick={() => onToggleRequireApproval(!requireApproval)}
-          className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 font-sans text-xs font-medium transition-colors ${
+          disabled={isSavingApproval}
+          onClick={handleToggleApproval}
+          className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 font-sans text-xs font-medium transition-colors disabled:opacity-60 ${
             requireApproval
               ? 'btn-pink-gradient'
               : 'border-[#E59BB8] bg-white text-[#7F4E66] hover:border-[#DB2777] hover:text-[#DB2777]'
           }`}
         >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              requireApproval ? 'bg-white' : 'bg-[#E59BB8]'
-            }`}
-          />
-          {requireApproval ? 'Aktif' : 'Nonaktif'}
+          {isSavingApproval ? (
+            <Loader2 className="h-3 w-3 animate-spin" />
+          ) : (
+            <span
+              className={`h-2 w-2 rounded-full ${
+                requireApproval ? 'bg-white' : 'bg-[#E59BB8]'
+              }`}
+            />
+          )}
+          {isSavingApproval ? 'Menyimpan...' : requireApproval ? 'Aktif' : 'Nonaktif'}
         </button>
       </div>
 
@@ -439,8 +505,9 @@ export default function AdminPage({
                       {st !== 'approved' && (
                         <button
                           type="button"
-                          onClick={() => onUpdateStatus(item.id, 'approved')}
-                          className="inline-flex items-center gap-1.5 border border-[#2F6F5E] bg-[#2F6F5E] px-3 py-1.5 font-sans text-xs font-medium text-white transition-opacity hover:opacity-90"
+                          disabled={busyMessageId === item.id}
+                          onClick={() => handleStatusChange(item.id, 'approved')}
+                          className="inline-flex items-center gap-1.5 border border-[#2F6F5E] bg-[#2F6F5E] px-3 py-1.5 font-sans text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Tampilkan
@@ -450,8 +517,9 @@ export default function AdminPage({
                       {st !== 'hidden' && (
                         <button
                           type="button"
-                          onClick={() => onUpdateStatus(item.id, 'hidden')}
-                          className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-[#FFF1F6] px-3 py-1.5 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+                          disabled={busyMessageId === item.id}
+                          onClick={() => handleStatusChange(item.id, 'hidden')}
+                          className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-[#FFF1F6] px-3 py-1.5 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
                         >
                           <EyeOff className="h-3.5 w-3.5" />
                           Sembunyikan

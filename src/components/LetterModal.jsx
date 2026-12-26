@@ -11,9 +11,11 @@ export default function LetterModal({
   canDelete = false,
 }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     setConfirmDelete(false);
+    setIsDeleting(false);
   }, [selectedMessage?.id]);
 
   useEffect(() => {
@@ -39,11 +41,18 @@ export default function LetterModal({
     : null;
   const isActive = audioPlayer.activeTrackId === selectedMessage.id;
 
-  function handleDelete() {
-    if (!onDeleteMessage) return;
-    if (isActive) audioPlayer.stop();
-    onDeleteMessage(selectedMessage.id);
-    setSelectedMessage(null);
+  async function handleDelete() {
+    if (!onDeleteMessage || isDeleting) return;
+    setIsDeleting(true);
+    try {
+      if (isActive) audioPlayer.stop();
+      await onDeleteMessage(selectedMessage.id);
+      setSelectedMessage(null);
+    } catch {
+      setConfirmDelete(false);
+    } finally {
+      setIsDeleting(false);
+    }
   }
 
   return (

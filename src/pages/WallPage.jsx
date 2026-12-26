@@ -8,6 +8,7 @@ const FILTERS = ['Semua', 'Dengan Lagu', 'Anonim'];
 
 export default function WallPage({
   messages,
+  isLoading = false,
   navigateTo,
   audioPlayer,
   onDeleteMessage,
@@ -108,7 +109,14 @@ export default function WallPage({
         </div>
 
         {/* Masonry Grid Kartu Pos Editorial */}
-        {displayedWallMessages.length === 0 ? (
+        {isLoading ? (
+          <div className="mt-12 border border-[#F3CBD9] bg-white/70 px-6 py-16 text-center backdrop-blur-sm">
+            <p className="font-serif text-lg text-[#3B1628]">Memuat ucapan...</p>
+            <p className="mt-1 font-sans text-xs text-[#7F4E66]">
+              Mengambil data terbaru dari Supabase.
+            </p>
+          </div>
+        ) : displayedWallMessages.length === 0 ? (
           <div className="mt-12 border border-dashed border-[#E59BB8] bg-white/65 px-6 py-16 text-center backdrop-blur-sm">
             <BookOpen className="mx-auto h-6 w-6 text-[#7F4E66]/60" />
             <p className="mt-3 font-serif text-lg text-[#3B1628]">

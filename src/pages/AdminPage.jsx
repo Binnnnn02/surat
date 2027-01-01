@@ -187,11 +187,11 @@ export default function AdminPage({
             className="mb-6 inline-flex items-center gap-1.5 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:text-[#3B1628]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Dinding Ucapan
+            Kembali ke Landing Page
           </button>
         )}
 
-        <div className="border border-[#F3CBD9] bg-white/92 p-7 backdrop-blur-sm sm:p-10">
+        <div className="rounded-lg border border-[#F3CBD9] bg-white/92 p-7 backdrop-blur-sm sm:p-10">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#F3CBD9] bg-[#FFF1F6] text-[#DB2777]">
             <Lock className="h-5 w-5" />
           </div>
@@ -227,7 +227,7 @@ export default function AdminPage({
                     if (pinError) setPinError('');
                   }}
                   placeholder="Masukkan PIN..."
-                  className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 py-3 pl-10 pr-4 text-center font-mono text-base tracking-[0.3em] text-[#3B1628] placeholder:tracking-normal placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 py-3 pl-10 pr-4 text-center font-mono text-base tracking-[0.3em] text-[#3B1628] placeholder:tracking-normal placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -235,7 +235,7 @@ export default function AdminPage({
             {pinError && (
               <p
                 role="alert"
-                className="border border-[#DB2777]/40 bg-[#DB2777]/10 px-3 py-2 text-center font-sans text-xs text-[#BE185D]"
+                className="rounded-lg border border-[#DB2777]/40 bg-[#DB2777]/10 px-3 py-2 text-center font-sans text-xs text-[#BE185D]"
               >
                 {pinError}
               </p>
@@ -243,7 +243,7 @@ export default function AdminPage({
 
             <button
               type="submit"
-              className="btn-pink-gradient w-full border px-5 py-3 font-sans text-sm font-medium"
+              className="btn-pink-gradient w-full rounded-lg border px-5 py-3 font-sans text-sm font-medium"
             >
               Masuk Dashboard
             </button>
@@ -268,16 +268,12 @@ export default function AdminPage({
               Kembali ke Dinding Ucapan
             </button>
           )}
-          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#DB2777]">
-            <Shield className="h-3.5 w-3.5" />
-            Panel Moderasi
-          </p>
           <h1 className="mt-2 font-serif text-3xl font-normal text-[#3B1628] sm:text-4xl">
             Dashboard Admin.
           </h1>
           <p className="mt-1.5 font-sans text-sm text-[#7F4E66]">
             Kelola ucapan, atur status tampil, dan tinjau lagu yang disematkan. Semua data
-            dan pengaturan tersimpan langsung di Supabase.
+            dan pengaturan tersimpan di database.
           </p>
         </div>
 
@@ -287,7 +283,7 @@ export default function AdminPage({
               type="button"
               onClick={onRefresh}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               Refresh
@@ -296,17 +292,8 @@ export default function AdminPage({
 
           <button
             type="button"
-            onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Ekspor JSON
-          </button>
-
-          <button
-            type="button"
             onClick={handleLock}
-            className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3CBD9] bg-white/90 px-3.5 py-2 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
           >
             <Lock className="h-3.5 w-3.5" />
             Kunci
@@ -317,7 +304,7 @@ export default function AdminPage({
       {actionError && (
         <div
           role="alert"
-          className="border border-[#DB2777]/40 bg-[#DB2777]/10 px-4 py-3 font-sans text-xs text-[#BE185D]"
+          className="rounded-lg border border-[#DB2777]/40 bg-[#DB2777]/10 px-4 py-3 font-sans text-xs text-[#BE185D]"
         >
           {actionError}
         </div>
@@ -332,7 +319,7 @@ export default function AdminPage({
           { label: 'Disembunyikan', value: stats.hidden, accent: 'text-[#7F4E66]' },
           { label: 'Dengan Lagu', value: stats.withSong, accent: 'text-[#3B1628]' },
         ].map((item) => (
-          <div key={item.label} className="border border-[#F3CBD9] bg-white/90 px-4 py-3.5 backdrop-blur-sm">
+          <div key={item.label} className="rounded-lg border border-[#F3CBD9] bg-white/90 px-4 py-3.5 backdrop-blur-sm">
             <p className="font-mono text-[10px] uppercase tracking-wider text-[#7F4E66]">
               {item.label}
             </p>
@@ -344,7 +331,7 @@ export default function AdminPage({
       </div>
 
       {/* Pengaturan Moderasi */}
-      <div className="flex flex-col justify-between gap-3 border border-[#F3CBD9] bg-[#FFF4F8]/85 px-5 py-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/85 px-5 py-4 sm:flex-row sm:items-center">
         <div>
           <p className="font-sans text-sm font-medium text-[#3B1628]">
             Moderasi pesan baru sebelum tampil
@@ -362,7 +349,7 @@ export default function AdminPage({
           aria-checked={requireApproval}
           disabled={isSavingApproval}
           onClick={handleToggleApproval}
-          className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 font-sans text-xs font-medium transition-colors disabled:opacity-60 ${
+          className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 font-sans text-xs font-medium transition-colors disabled:opacity-60 ${
             requireApproval
               ? 'btn-pink-gradient'
               : 'border-[#E59BB8] bg-white text-[#7F4E66] hover:border-[#DB2777] hover:text-[#DB2777]'
@@ -393,7 +380,7 @@ export default function AdminPage({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setStatusTab(tab.id)}
-                className={`border px-3 py-1.5 font-sans text-xs transition-colors ${
+                className={`rounded-lg border px-3 py-1.5 font-sans text-xs transition-colors ${
                   active
                     ? 'btn-pink-gradient'
                     : 'border-[#F3CBD9] bg-white/90 text-[#7F4E66] hover:border-[#DB2777]/50 hover:text-[#3B1628]'
@@ -416,14 +403,14 @@ export default function AdminPage({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari pengirim, isi, atau lagu..."
-            className="w-full border border-[#F3CBD9] bg-white/90 py-2 pl-9 pr-3 font-sans text-xs text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:outline-none"
+            className="w-full rounded-lg border border-[#F3CBD9] bg-white/90 py-2 pl-9 pr-3 font-sans text-xs text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Daftar Pesan */}
       {filteredMessages.length === 0 ? (
-        <div className="border border-dashed border-[#E59BB8] bg-white/70 px-6 py-14 text-center backdrop-blur-sm">
+        <div className="rounded-lg border border-dashed border-[#E59BB8] bg-white/70 px-6 py-14 text-center backdrop-blur-sm">
           <Inbox className="mx-auto h-6 w-6 text-[#7F4E66]/60" />
           <p className="mt-3 font-serif text-lg text-[#3B1628]">
             Tidak ada ucapan yang cocok.
@@ -433,7 +420,7 @@ export default function AdminPage({
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-[#FCE7F3] border border-[#F3CBD9] bg-white/92 backdrop-blur-sm">
+        <div className="space-y-4">
           {filteredMessages.map((item) => {
             const st = item.status || 'approved';
             const badge = STATUS_META[st] || STATUS_META.approved;
@@ -445,11 +432,14 @@ export default function AdminPage({
             const isLoading = isActive && audioPlayer.isLoading;
 
             return (
-              <article key={item.id} className="p-5 sm:p-6">
+              <article
+                key={item.id}
+                className="rounded-lg border-2 border-[#E59BB8] bg-white p-5 shadow-sm sm:p-6"
+              >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
                   <div className="min-w-0 flex-1 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${badge.className}`}>
+                      <span className={`rounded-lg border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${badge.className}`}>
                         {badge.label}
                       </span>
                       <span className="font-mono text-[11px] text-[#7F4E66]">
@@ -477,7 +467,7 @@ export default function AdminPage({
                         <button
                           type="button"
                           onClick={() => audioPlayer.togglePlay(item.id, song)}
-                          className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-sans text-[11px] transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-sans text-[11px] transition-colors ${
                             isPlaying || isLoading
                               ? 'btn-pink-gradient'
                               : 'border-[#F3CBD9] bg-[#FFF1F6] text-[#3B1628] hover:border-[#DB2777] hover:text-[#DB2777]'
@@ -507,7 +497,7 @@ export default function AdminPage({
                           type="button"
                           disabled={busyMessageId === item.id}
                           onClick={() => handleStatusChange(item.id, 'approved')}
-                          className="inline-flex items-center gap-1.5 border border-[#2F6F5E] bg-[#2F6F5E] px-3 py-1.5 font-sans text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#2F6F5E] bg-[#2F6F5E] px-3 py-1.5 font-sans text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Tampilkan
@@ -519,7 +509,7 @@ export default function AdminPage({
                           type="button"
                           disabled={busyMessageId === item.id}
                           onClick={() => handleStatusChange(item.id, 'hidden')}
-                          className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-[#FFF1F6] px-3 py-1.5 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-3 py-1.5 font-sans text-xs font-medium text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] disabled:opacity-60"
                         >
                           <EyeOff className="h-3.5 w-3.5" />
                           Sembunyikan
@@ -532,14 +522,14 @@ export default function AdminPage({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="border border-[#F3CBD9] bg-white px-2.5 py-1 font-sans text-[11px] text-[#7F4E66] hover:border-[#3B1628] hover:text-[#3B1628]"
+                          className="rounded-lg border border-[#F3CBD9] bg-white px-2.5 py-1 font-sans text-[11px] text-[#7F4E66] hover:border-[#3B1628] hover:text-[#3B1628]"
                         >
                           Batal
                         </button>
                         <button
                           type="button"
                           onClick={() => handleConfirmDelete(item.id)}
-                          className="btn-pink-gradient border px-2.5 py-1 font-sans text-[11px] font-medium"
+                          className="btn-pink-gradient rounded-lg border px-2.5 py-1 font-sans text-[11px] font-medium"
                         >
                           Ya, hapus
                         </button>

@@ -56,14 +56,14 @@ export default function WallPage({
             <button
               type="button"
               onClick={() => navigateTo('compose')}
-              className="btn-pink-gradient inline-flex items-center gap-2 border px-6 py-2.5 font-sans text-sm font-medium"
+              className="btn-pink-gradient inline-flex items-center gap-2 rounded-lg border px-6 py-2.5 font-sans text-sm font-medium"
             >
               <Feather className="h-4 w-4" />
               Tulis Ucapan
             </button>
             <a
               href="#arsip-ucapan"
-              className="inline-flex items-center gap-2 border border-[#F3CBD9] bg-white/85 px-5 py-2.5 font-sans text-sm font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#F3CBD9] bg-white/85 px-5 py-2.5 font-sans text-sm font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
             >
               Baca Dinding
               <ArrowRight className="h-3.5 w-3.5 text-[#7F4E66]" />
@@ -95,7 +95,7 @@ export default function WallPage({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setWallFilter(filter)}
-                  className={`border px-3 py-1 font-sans text-xs transition-colors ${
+                  className={`rounded-lg border px-3 py-1 font-sans text-xs transition-colors ${
                     active
                       ? 'btn-pink-gradient'
                       : 'border-transparent bg-transparent text-[#7F4E66] hover:border-[#F3CBD9] hover:bg-white/80 hover:text-[#3B1628]'
@@ -110,14 +110,14 @@ export default function WallPage({
 
         {/* Masonry Grid Kartu Pos Editorial */}
         {isLoading ? (
-          <div className="mt-12 border border-[#F3CBD9] bg-white/70 px-6 py-16 text-center backdrop-blur-sm">
+          <div className="mt-12 rounded-lg border border-[#F3CBD9] bg-white/70 px-6 py-16 text-center backdrop-blur-sm">
             <p className="font-serif text-lg text-[#3B1628]">Memuat ucapan...</p>
             <p className="mt-1 font-sans text-xs text-[#7F4E66]">
               Mengambil data terbaru dari Supabase.
             </p>
           </div>
         ) : displayedWallMessages.length === 0 ? (
-          <div className="mt-12 border border-dashed border-[#E59BB8] bg-white/65 px-6 py-16 text-center backdrop-blur-sm">
+          <div className="mt-12 rounded-lg border border-dashed border-[#E59BB8] bg-white/65 px-6 py-16 text-center backdrop-blur-sm">
             <BookOpen className="mx-auto h-6 w-6 text-[#7F4E66]/60" />
             <p className="mt-3 font-serif text-lg text-[#3B1628]">
               Belum ada ucapan pada kategori ini.
@@ -129,7 +129,7 @@ export default function WallPage({
               <button
                 type="button"
                 onClick={() => setWallFilter('Semua')}
-                className="inline-flex items-center gap-1.5 border border-[#F3CBD9] bg-white px-4 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3CBD9] bg-white px-4 py-2 font-sans text-xs font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset filter
@@ -137,7 +137,7 @@ export default function WallPage({
               <button
                 type="button"
                 onClick={() => navigateTo('compose')}
-                className="btn-pink-gradient inline-flex items-center gap-1.5 border px-4 py-2 font-sans text-xs font-medium"
+                className="btn-pink-gradient inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 font-sans text-xs font-medium"
               >
                 <Feather className="h-3.5 w-3.5" />
                 Tulis ucapan
@@ -200,7 +200,7 @@ export default function WallPage({
                       dari
                     </span>
                     {item.isAnonymous ? (
-                      <span className="inline-flex items-center gap-1 border border-[#F3CBD9] bg-[#FFF1F6] px-2 py-0.5 font-serif text-xs italic text-[#7F4E66]">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-2 py-0.5 font-serif text-xs italic text-[#7F4E66]">
                         Anonim
                       </span>
                     ) : (

@@ -168,13 +168,13 @@ export default function App() {
         {dataError && (
           <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[#DB2777]/40 bg-white/90 px-4 py-3 font-sans text-xs text-[#BE185D]"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DB2777]/40 bg-white/90 px-4 py-3 font-sans text-xs text-[#BE185D]"
           >
             <span>{dataError}</span>
             <button
               type="button"
               onClick={loadAllData}
-              className="border border-[#DB2777]/40 bg-[#FFF1F6] px-2.5 py-1 font-medium text-[#BE185D] transition-colors hover:bg-[#DB2777] hover:text-white"
+              className="rounded-lg border border-[#DB2777]/40 bg-[#FFF1F6] px-2.5 py-1 font-medium text-[#BE185D] transition-colors hover:bg-[#DB2777] hover:text-white"
             >
               Muat ulang
             </button>

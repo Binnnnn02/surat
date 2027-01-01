@@ -14,7 +14,7 @@ export default function Header({ activeView, navigateTo }) {
           onClick={() => navigateTo('wall')}
           className="font-serif text-lg font-medium tracking-tight text-[#3B1628] transition-opacity hover:opacity-80 sm:text-[22px]"
         >
-          Catatan untuk Veven<span className="text-[#DB2777]">.</span>
+          Catatan untuk Veven<span className="text-[#DB2777]"></span>
         </button>
 
         <nav aria-label="Navigasi utama" className="flex items-center gap-1 sm:gap-2">
@@ -26,9 +26,9 @@ export default function Header({ activeView, navigateTo }) {
                 type="button"
                 onClick={() => navigateTo(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 font-sans text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
+                className={`inline-flex items-center whitespace-nowrap px-2.5 py-2 font-sans text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
                   isActive
-                    ? 'text-[#3B1628] underline decoration-[#DB2777] decoration-2 underline-offset-8'
+                    ? 'text-[#3B1628] underline decoration-[#DB2777] decoration-2 underline-offset-4'
                     : 'text-[#7F4E66] hover:text-[#3B1628]'
                 }`}
               >

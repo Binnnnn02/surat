@@ -64,14 +64,14 @@ export default function LetterModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="letter-modal-title"
-        className="animate-fade-up relative max-h-[90vh] w-full max-w-xl overflow-y-auto border border-[#F3CBD9] bg-gradient-to-br from-white via-[#FFF9FB] to-[#FCE7F3]/70 p-6 shadow-2xl sm:p-10"
+        className="animate-fade-up relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg border border-[#F3CBD9] bg-gradient-to-br from-white via-[#FFF9FB] to-[#FCE7F3]/70 p-6 shadow-2xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={() => setSelectedMessage(null)}
           aria-label="Tutup surat"
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center border border-[#F3CBD9] bg-[#FFF1F6] text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] sm:right-5 sm:top-5"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] sm:right-5 sm:top-5"
         >
           <X className="h-4 w-4" />
         </button>
@@ -113,7 +113,7 @@ export default function LetterModal({
           <div className="flex items-center gap-2">
             <span className="font-sans text-xs text-[#7F4E66]">Ditulis oleh</span>
             {selectedMessage.isAnonymous ? (
-              <span className="border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-0.5 font-serif text-sm italic text-[#7F4E66]">
+              <span className="rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-0.5 font-serif text-sm italic text-[#7F4E66]">
                 Anonim
               </span>
             ) : (
@@ -130,14 +130,14 @@ export default function LetterModal({
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="border border-[#F3CBD9] bg-white px-2.5 py-1 font-sans text-xs text-[#7F4E66] transition-colors hover:border-[#3B1628] hover:text-[#3B1628]"
+                    className="rounded-lg border border-[#F3CBD9] bg-white px-2.5 py-1 font-sans text-xs text-[#7F4E66] transition-colors hover:border-[#3B1628] hover:text-[#3B1628]"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={handleDelete}
-                    className="btn-pink-gradient border px-2.5 py-1 font-sans text-xs font-medium"
+                    className="btn-pink-gradient rounded-lg border px-2.5 py-1 font-sans text-xs font-medium"
                   >
                     Ya, hapus
                   </button>

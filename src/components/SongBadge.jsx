@@ -25,7 +25,7 @@ export default function SongBadge({
 
   return (
     <div
-      className={`group/song border transition-colors ${
+      className={`group/song rounded-lg border transition-colors ${
         showActive
           ? 'border-[#DB2777]/45 bg-gradient-to-r from-[#FCE7F3] to-[#FBCFE8]/70'
           : 'border-[#F3CBD9] bg-[#FFF4F8]/90 hover:border-[#E59BB8]'
@@ -94,7 +94,7 @@ export default function SongBadge({
 
         {/* Sampul album atau ikon disc */}
         <div
-          className={`relative shrink-0 overflow-hidden border border-[#F3CBD9] bg-white ${
+          className={`relative shrink-0 overflow-hidden rounded-lg border border-[#F3CBD9] bg-white ${
             compact ? 'h-8 w-8' : 'h-9 w-9'
           }`}
         >

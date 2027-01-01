@@ -48,7 +48,7 @@ export default function MiniPlayer({
 
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
         {/* Sampul album / ikon piringan */}
-        <div className="relative h-10 w-10 shrink-0 overflow-hidden border border-[#F3CBD9] bg-white">
+        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#F3CBD9] bg-white">
           {song.artworkUrl ? (
             <img
               src={song.artworkUrl}
@@ -71,7 +71,7 @@ export default function MiniPlayer({
             <p className="truncate font-sans text-xs font-medium text-[#3B1628] sm:text-sm">
               {song.title}
             </p>
-            <span className="hidden shrink-0 border border-[#F3CBD9] bg-white/80 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#7F4E66] sm:inline-block">
+            <span className="hidden shrink-0 rounded-lg border border-[#F3CBD9] bg-white/80 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#7F4E66] sm:inline-block">
               Pratinjau 30 dtk
             </span>
           </div>
@@ -110,7 +110,7 @@ export default function MiniPlayer({
           type="button"
           onClick={() => onVolumeChange(isMuted ? 0.85 : 0)}
           aria-label={isMuted ? 'Nyalakan suara' : 'Bisukan suara'}
-          className="hidden h-8 w-8 shrink-0 items-center justify-center border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] sm:flex"
+          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] sm:flex"
         >
           {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
         </button>
@@ -123,7 +123,7 @@ export default function MiniPlayer({
             rel="noopener noreferrer"
             aria-label={`Dengarkan versi penuh ${song.title}`}
             title="Dengarkan versi penuh"
-            className="hidden h-8 w-8 shrink-0 items-center justify-center border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] md:flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777] md:flex"
           >
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -134,7 +134,7 @@ export default function MiniPlayer({
           type="button"
           onClick={onClose}
           aria-label="Tutup pemutar lagu"
-          className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F3CBD9] bg-white/90 text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
         >
           <X className="h-3.5 w-3.5" />
         </button>

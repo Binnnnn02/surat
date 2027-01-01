@@ -207,7 +207,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
       </button>
 
       {justSubmitted ? (
-        <div className="border border-[#F3CBD9] bg-white/90 p-8 text-center backdrop-blur-sm sm:p-12">
+        <div className="rounded-lg border border-[#F3CBD9] bg-white/90 p-8 text-center backdrop-blur-sm sm:p-12">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#2F6F5E]/30 bg-[#2F6F5E]/10 text-[#2F6F5E]">
             <Check className="h-5 w-5" />
           </div>
@@ -230,21 +230,21 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
             <button
               type="button"
               onClick={() => navigateTo('wall')}
-              className="btn-pink-gradient border px-5 py-2.5 font-sans text-sm font-medium"
+              className="btn-pink-gradient rounded-lg border px-5 py-2.5 font-sans text-sm font-medium"
             >
               Lihat Dinding Ucapan
             </button>
             <button
               type="button"
               onClick={() => setJustSubmitted(null)}
-              className="border border-[#F3CBD9] bg-white px-5 py-2.5 font-sans text-sm font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+              className="rounded-lg border border-[#F3CBD9] bg-white px-5 py-2.5 font-sans text-sm font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
             >
               Tulis Pesan Lain
             </button>
           </div>
         </div>
       ) : (
-        <div className="border border-[#F3CBD9] bg-white/92 p-6 backdrop-blur-sm sm:p-10">
+        <div className="rounded-lg border border-[#F3CBD9] bg-white/92 p-6 backdrop-blur-sm sm:p-10">
           <div className="border-b border-[#F3CBD9] pb-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7F4E66]">
               Meja Surat Pribadi
@@ -272,7 +272,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                   type="button"
                   aria-pressed={isAnonymous}
                   onClick={() => setIsAnonymous((prev) => !prev)}
-                  className={`inline-flex items-center gap-2 border px-2.5 py-1 font-sans text-xs transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 font-sans text-xs transition-colors ${
                     isAnonymous
                       ? 'btn-pink-gradient'
                       : 'border-[#F3CBD9] bg-[#FFF1F6] text-[#7F4E66] hover:border-[#DB2777]/50'
@@ -292,7 +292,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
               </div>
 
               {isAnonymous ? (
-                <div className="flex items-center gap-2.5 border border-[#F3CBD9] bg-[#FFF1F6] px-4 py-3 font-serif text-sm italic text-[#7F4E66]">
+                <div className="flex items-center gap-2.5 rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-4 py-3 font-serif text-sm italic text-[#7F4E66]">
                   <EyeOff className="h-4 w-4 shrink-0 text-[#DB2777]" />
                   Namamu disembunyikan. Surat ini akan ditampilkan sebagai “Anonim”.
                 </div>
@@ -303,7 +303,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Misal: Raka, atau teman lama di Bandung"
-                  className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 px-4 py-3 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 px-4 py-3 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                 />
               )}
             </div>
@@ -332,7 +332,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
                 placeholder="Tuliskan pesan yang ingin kamu sampaikan dengan jujur dan hangat..."
-                className="w-full resize-y border border-[#F3CBD9] bg-[#FFF4F8]/70 px-4 py-3.5 font-serif text-[17px] leading-relaxed text-[#3B1628] placeholder:font-serif placeholder:italic placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                className="w-full resize-y rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 px-4 py-3.5 font-serif text-[17px] leading-relaxed text-[#3B1628] placeholder:font-serif placeholder:italic placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -408,7 +408,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                         value={manualTitle}
                         onChange={(e) => setManualTitle(e.target.value)}
                         placeholder="Judul lagu (misal: Evaluasi)"
-                        className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                        className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
@@ -421,7 +421,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                         value={manualArtist}
                         onChange={(e) => setManualArtist(e.target.value)}
                         placeholder="Nama artis (misal: Hindia)"
-                        className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                        className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -435,7 +435,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                       value={manualAudioUrl}
                       onChange={(e) => setManualAudioUrl(e.target.value)}
                       placeholder="Tautan file audio langsung .mp3 / .m4a (opsional)"
-                      className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-xs text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 px-3.5 py-2.5 font-sans text-xs text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -459,7 +459,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                       placeholder="Klik untuk lihat saran atau ketik judul lagu / artis..."
                       aria-expanded={isSearchOpen}
                       aria-controls="song-search-suggestions"
-                      className="w-full border border-[#F3CBD9] bg-[#FFF4F8]/70 py-2.5 pl-10 pr-10 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#F3CBD9] bg-[#FFF4F8]/70 py-2.5 pl-10 pr-10 font-sans text-sm text-[#3B1628] placeholder:text-[#7F4E66]/60 focus:border-[#DB2777] focus:bg-white focus:outline-none"
                     />
                     {isSearching && (
                       <Loader2 className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[#DB2777]" />
@@ -478,7 +478,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                     return (
                       <div
                         id="song-search-suggestions"
-                        className="mt-2 border border-[#F3CBD9] bg-white shadow-sm"
+                        className="mt-2 overflow-hidden rounded-lg border border-[#F3CBD9] bg-white shadow-sm"
                       >
                         <div className="flex items-center justify-between border-b border-[#FCE7F3] bg-[#FFF4F8]/80 px-3 py-1.5">
                           <span className="font-mono text-[10px] uppercase tracking-wider text-[#7F4E66]">
@@ -532,7 +532,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                                   )}
                                 </button>
 
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden border border-[#F3CBD9] bg-[#FFF1F6]">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#F3CBD9] bg-[#FFF1F6]">
                                   {metaTrack.artworkUrl ? (
                                     <img
                                       src={metaTrack.artworkUrl}
@@ -562,7 +562,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                                 <button
                                   type="button"
                                   onClick={() => handleSelectSong(metaTrack)}
-                                  className="shrink-0 border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-1 font-sans text-[11px] font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:bg-[#DB2777] hover:text-white"
+                                  className="shrink-0 rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-1 font-sans text-[11px] font-medium text-[#3B1628] transition-colors hover:border-[#DB2777] hover:bg-[#DB2777] hover:text-white"
                                 >
                                   Pilih
                                 </button>
@@ -585,7 +585,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
                           key={`${s.artist}-${s.title}`}
                           type="button"
                           onClick={() => handleSelectSong(s)}
-                          className="border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-1 font-sans text-[11px] text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
+                          className="rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-2.5 py-1 font-sans text-[11px] text-[#7F4E66] transition-colors hover:border-[#DB2777] hover:text-[#DB2777]"
                         >
                           {s.artist} — {s.title}
                         </button>
@@ -600,14 +600,14 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
             {formError && (
               <div
                 role="alert"
-                className="border border-[#DB2777]/40 bg-[#DB2777]/10 px-4 py-3 font-sans text-xs text-[#BE185D]"
+                className="rounded-lg border border-[#DB2777]/40 bg-[#DB2777]/10 px-4 py-3 font-sans text-xs text-[#BE185D]"
               >
                 {formError}
               </div>
             )}
 
             {/* Catatan Privasi */}
-            <div className="flex items-start gap-3 border border-[#F3CBD9] bg-[#FFF1F6] px-4 py-3.5">
+            <div className="flex items-start gap-3 rounded-lg border border-[#F3CBD9] bg-[#FFF1F6] px-4 py-3.5">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6F5E]" />
               <p className="font-sans text-xs leading-relaxed text-[#7F4E66]">
                 <strong className="font-medium text-[#3B1628]">Privasi terjaga:</strong>{' '}
@@ -620,7 +620,7 @@ export default function ComposePage({ navigateTo, onSubmit, audioPlayer, require
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-pink-gradient inline-flex w-full items-center justify-center gap-2 border px-7 py-3 font-sans text-sm font-medium disabled:opacity-60 sm:w-auto"
+                className="btn-pink-gradient inline-flex w-full items-center justify-center gap-2 rounded-lg border px-7 py-3 font-sans text-sm font-medium disabled:opacity-60 sm:w-auto"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
